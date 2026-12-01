@@ -1,0 +1,10 @@
+# Environment files (allow only .env.example templates)
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+.idea/
+*.swp
+*.swo

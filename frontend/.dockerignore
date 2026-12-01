@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.DS_Store
+.env
+.env.*
+*.md
+docker-compose*.yml
+Dockerfile

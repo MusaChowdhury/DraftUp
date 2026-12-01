@@ -1,0 +1,10 @@
+.env
+.env.*
+.git
+.gitignore
+.idea
+.ruff_cache
+.venv
+__pycache__
+docker-compose*.yml
+Dockerfile

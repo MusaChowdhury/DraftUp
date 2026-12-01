@@ -1,0 +1,35 @@
+services:
+  pgvector:
+    image: pgvector/pgvector:0.8.1-pg18-bookworm
+    container_name: pgvector
+    environment:
+      POSTGRES_USER: ${PGVECTOR_USER}
+      POSTGRES_PASSWORD: ${PGVECTOR_PASSWORD}
+      POSTGRES_DB: ${PGVECTOR_DB}
+    command: ["postgres", "-p", "${PGVECTOR_PORT}"]
+    volumes:
+      - ${STORAGE_DIR}/draft_up/pgvector:/var/lib/postgresql
+    restart: always
+
+  redis:
+    image: redis:8.4.0-bookworm
+    container_name: redis
+    command:
+      [
+        "redis-server",
+        "--port",
+        "${REDIS_PORT}",
+        "--maxmemory",
+        "500mb",
+        "--maxmemory-policy",
+        "allkeys-lru",
+        "--appendonly",
+        "yes",
+      ]
+    volumes:
+      - ${STORAGE_DIR}/draft_up/redis:/data
+    restart: unless-stopped
+
+networks:
+  default:
+    name: draft_up_network

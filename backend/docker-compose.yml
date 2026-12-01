@@ -1,0 +1,17 @@
+services:
+  draft_up_backend:
+    container_name: draft_up_backend
+    build:
+      context: .
+    env_file:
+      - .env
+    environment:
+      DEVELOPMENT_MODE: "False"
+    ports:
+      - "${BACKEND_BIND_HOST:-0.0.0.0}:${FASTAPI_BACKEND_PORT}:${FASTAPI_BACKEND_PORT}"
+    restart: unless-stopped
+
+networks:
+  default:
+    name: draft_up_network
+    external: true

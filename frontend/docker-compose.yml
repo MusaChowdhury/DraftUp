@@ -1,0 +1,18 @@
+services:
+  draft_up_frontend:
+    container_name: draft_up_frontend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_BACKEND_URL: ${NEXT_PUBLIC_BACKEND_URL}
+    env_file:
+      - .env
+    ports:
+      - "${FRONTEND_BIND_HOST:-0.0.0.0}:${FRONTEND_PORT:-3000}:3000"
+    restart: unless-stopped
+
+networks:
+  default:
+    name: draft_up_network
+    external: true
