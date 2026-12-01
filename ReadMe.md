@@ -1,6 +1,6 @@
 # DraftUp
 
-Refreshing Upwork feeds all day and rewriting variations of the same cover letter gets old fast. **DraftUp** sits in the background watching your Upwork search queries, filters out low-signal job posts, drafts tailored cover letters and screening answers using your own LLM prompts, and drops the result into Telegram so you can read it over, edit it, and decide whether the job is worth applying to.
+A self-hosted Upwork job monitor and AI proposal assistant. It watches your Upwork search queries through the official GraphQL API, filters listings by client metrics and optional LLM rules, and sends draft cover letters and screening answers to your Telegram bot for review.
 
 It **never auto-bids or submits proposals** on Upwork — a human always reviews and applies manually.
 
